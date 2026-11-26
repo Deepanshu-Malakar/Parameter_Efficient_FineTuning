@@ -1,0 +1,483 @@
+%%
+%% This is file `sigconf.tex',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% samples.dtx  (with options: `all,proceedings,sigconf')
+%% 
+%% IMPORTANT NOTICE:
+%% 
+%% For the copyright see the source file.
+%% 
+%% Any modified versions of this file must be renamed
+%% with new filenames distinct from sigconf.tex.
+%% 
+%% For distribution of the original source see the terms
+%% for copying and modification in the file samples.dtx.
+%% 
+%% This generated file may be distributed as long as the
+%% original source files, as listed above, are part of the
+%% same distribution. (The sources need not necessarily be
+%% in the same archive or directory.)
+%%
+%%
+%% Commands for TeXCount
+%TC:macro \cite [option:text,text]
+%TC:macro \citep [option:text,text]
+%TC:macro \citet [option:text,text]
+%TC:envir table 0 1
+%TC:envir table* 0 1
+%TC:envir tabular [ignore] word
+%TC:envir displaymath 0 word
+%TC:envir math 0 word
+%TC:envir comment 0 0
+%%
+%% The first command in your LaTeX source must be the \documentclass
+%% command.
+%%
+%% For submission and review of your manuscript please change the
+%% command to \documentclass[manuscript, screen, review]{acmart}.
+%%
+%% When submitting camera ready or to TAPS, please change the command
+%% to \documentclass[sigconf]{acmart} or whichever template is required
+%% for your publication.
+%%
+%%
+\documentclass[sigconf,authordraft]{acmart}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{positioning,shapes.geometric,arrows.meta,fit}
+\newcommand{\TBD}{\textcolor{red}{\textbf{XX}}}
+%%
+%% \BibTeX command to typeset BibTeX logo in the docs
+\AtBeginDocument{%
+  \providecommand\BibTeX{{%
+    Bib\TeX}}}
+
+%% Rights management information.  This information is sent to you
+%% when you complete the rights form.  These commands have SAMPLE
+%% values in them; it is your responsibility as an author to replace
+%% the commands and values with those provided to you when you
+%% complete the rights form.
+% \setcopyright{acmlicensed}
+% \copyrightyear{2018}
+% \acmYear{2018}
+% \acmDOI{XXXXXXX.XXXXXXX}
+%% These commands are for a PROCEEDINGS abstract or paper.
+% \acmConference[Conference acronym 'XX]{Make sure to enter the correct
+%   conference title from your rights confirmation email}{June 03--05,
+%   2018}{Woodstock, NY}
+%%
+%%  Uncomment \acmBooktitle if the title of the proceedings is different
+%%  from ``Proceedings of ...''!
+%%
+%%\acmBooktitle{Woodstock '18: ACM Symposium on Neural Gaze Detection,
+%%  June 03--05, 2018, Woodstock, NY}
+% \acmISBN{978-1-4503-XXXX-X/2018/06}
+
+
+%%
+%% Submission ID.
+%% Use this when submitting an article to a sponsored event. You'll
+%% receive a unique submission ID from the organizers
+%% of the event, and this ID should be used as the parameter to this command.
+%%\acmSubmissionID{123-A56-BU3}
+
+%%
+%% For managing citations, it is recommended to use bibliography
+%% files in BibTeX format.
+%%
+%% You can then either use BibTeX with the ACM-Reference-Format style,
+%% or BibLaTeX with the acmnumeric or acmauthoryear sytles, that include
+%% support for advanced citation of software artefact from the
+%% biblatex-software package, also separately available on CTAN.
+%%
+%% Look at the sample-*-biblatex.tex files for templates showcasing
+%% the biblatex styles.
+%%
+%%
+%% The majority of ACM publications use numbered citations and
+%% references.  The command \citestyle{authoryear} switches to the
+%% "author year" style.
+%%
+%% If you are preparing content for an event
+%% sponsored by ACM SIGGRAPH, you must use the "author year" style of
+%% citations and references.
+%% Uncommenting
+%% the next command will enable that style.
+%%\citestyle{acmauthoryear}
+
+
+%%
+%% end of the preamble, start of the body of the document source.
+\begin{document}
+
+%%
+%% The "title" command has an optional parameter,
+%% allowing the author to define a "short title" to be used in page headers.
+\title{Parameter-Efficient Fine-Tuning of Language Models: An Empirical Comparison of Adapters, Prompt-Based Methods and Low-Rank Adaptation}
+
+%%
+%% The "author" command and its associated commands are used to define
+%% the authors and their affiliations.
+%% Of note is the shared affiliation of the first two authors, and the
+%% "authornote" and "authornotemark" commands
+%% used to denote shared contribution to the research.
+% \author{Ben Trovato}
+% \authornote{Both authors contributed equally to this research.}
+% \email{trovato@corporation.com}
+% \orcid{1234-5678-9012}
+% \author{G.K.M. Tobin}
+% \correspondingauthor
+% \authornotemark[1]
+% \email{webmaster@marysville-ohio.com}
+% \affiliation{%
+%   \institution{Institute for Clarity in Documentation}
+%   \city{Dublin}
+%   \state{Ohio}
+%   \country{USA}
+% }
+
+\author{Deepanshu Malakar (123CS0024)}
+\affiliation{%
+  \institution{IIITDM Kurnool}
+  \city{Kurnool}
+  \country{India}}
+
+\author{Shaik Irfan (123CS0063)}
+\affiliation{%
+  \institution{IIITDM Kurnool}
+  \city{Kurnool}
+  \country{India}}
+
+% \author{Huifen Chan}
+% \affiliation{%
+%   \institution{Tsinghua University}
+%   \city{Haidian Qu}
+%   \state{Beijing Shi}
+%   \country{China}}
+
+% \author{Charles Palmer}
+% \affiliation{%
+%   \institution{Palmer Research Laboratories}
+%   \city{San Antonio}
+%   \state{Texas}
+%   \country{USA}}
+% \email{cpalmer@prl.com}
+
+% \author{John Smith}
+% \affiliation{%
+%   \institution{The Th{\o}rv{\"a}ld Group}
+%   \city{Hekla}
+%   \country{Iceland}}
+% \email{jsmith@affiliation.org}
+
+% \author{Julius P. Kumquat}
+% \correspondingauthor
+% \affiliation{%
+%   \institution{The Kumquat Consortium}
+%   \city{New York}
+%   \country{USA}}
+% \email{jpkumquat@consortium.net}
+
+%%
+%% By default, the full list of authors will be used in the page
+%% headers. Often, this list is too long, and will overlap
+%% other information printed in the page headers. This command allows
+%% the author to define a more concise list
+%% of authors' names for this purpose.
+\renewcommand{\shortauthors}{Malakar and Irfan}
+
+%%
+%% The abstract is a short summary of the work to be presented in the
+%% article.
+\begin{abstract}
+Fine-tuning every weight of a language model is expensive: each task needs a full copy of the model and training needs a lot of GPU memory. Parameter-efficient fine-tuning (PEFT) freezes the pre-trained weights and trains only a tiny set of extra or selected parameters. Many PEFT methods exist (adapters, prefix and prompt tuning, BitFit, (IA)$^3$, LoRA and its variants, and quantized versions such as QLoRA), but each paper uses its own models, tasks and tuning, so their trade-offs are hard to compare. We group the methods along three choices (how trainable parameters enter the model, how the budget is sized and shared, and how memory and serving are handled) and then compare eight of them ourselves in one controlled but small setup: RoBERTa-base on two GLUE tasks (MRPC and RTE), with short training on at most 2,000 examples and a single seed, measuring task score, trainable parameters, GPU memory and training time. In this setup Houlsby-style adapters obtain the best average score (79.0 against 76.7 for full fine-tuning) with 2.4\% of the parameters, BitFit is within one point of full fine-tuning with 0.6\%, while LoRA (73.4) and (IA)$^3$ (73.1) trail it and prompt and prefix tuning do no better than a linear probe. PEFT methods cut peak training memory by roughly 35--55\%. We discuss how these results relate to those reported in the original papers and why our small setup limits what can be concluded.
+\end{abstract}
+
+%%
+%% The code below is generated by the tool at http://dl.acm.org/ccs.cfm.
+%% Please copy and paste the code instead of the example below.
+%%
+% \begin{CCSXML}
+% <ccs2012>
+%  <concept>
+%   <concept_id>00000000.0000000.0000000</concept_id>
+%   <concept_desc>Do Not Use This Code, Generate the Correct Terms for Your Paper</concept_desc>
+%   <concept_significance>500</concept_significance>
+%  </concept>
+%  <concept>
+%   <concept_id>00000000.00000000.00000000</concept_id>
+%   <concept_desc>Do Not Use This Code, Generate the Correct Terms for Your Paper</concept_desc>
+%   <concept_significance>300</concept_significance>
+%  </concept>
+%  <concept>
+%   <concept_id>00000000.00000000.00000000</concept_id>
+%   <concept_desc>Do Not Use This Code, Generate the Correct Terms for Your Paper</concept_desc>
+%   <concept_significance>100</concept_significance>
+%  </concept>
+%  <concept>
+%   <concept_id>00000000.00000000.00000000</concept_id>
+%   <concept_desc>Do Not Use This Code, Generate the Correct Terms for Your Paper</concept_desc>
+%   <concept_significance>100</concept_significance>
+%  </concept>
+% </ccs2012>
+% \end{CCSXML}
+
+% \ccsdesc[500]{Do Not Use This Code~Generate the Correct Terms for Your Paper}
+% \ccsdesc[300]{Do Not Use This Code~Generate the Correct Terms for Your Paper}
+% \ccsdesc{Do Not Use This Code~Generate the Correct Terms for Your Paper}
+% \ccsdesc[100]{Do Not Use This Code~Generate the Correct Terms for Your Paper}
+
+%%
+%% Keywords. The author(s) should pick words that accurately describe
+%% the work being presented. Separate the keywords with commas.
+\keywords{Parameter-efficient fine-tuning, LoRA, adapters, prompt tuning, BitFit, RoBERTa, GLUE}
+%% A "teaser" image appears between the author and affiliation
+%% information and the body of the document, and typically spans the
+%% page.
+% \begin{teaserfigure}
+%  \includegraphics[width=\textwidth]{sampleteaser}
+%   \caption{Seattle Mariners at Spring Training, 2010.}
+%   \Description{Enjoying the baseball game from the third-base
+%   seats. Ichiro Suzuki preparing to bat.}
+%   \label{fig:teaser}
+% \end{teaserfigure}
+
+% \received{20 February 2007}
+% \received[revised]{12 March 2009}
+% \received[accepted]{5 June 2009}
+
+%%
+%% This command processes the author and affiliation and title
+%% information and builds the first part of the formatted document.
+\maketitle
+
+
+\section{Introduction}
+
+Large language models are trained once on huge amounts of text and then adapted to many different tasks. The simplest way to adapt a model is full fine-tuning, where every weight is updated. This becomes a problem as models grow. For a model with 175 billion parameters, each fine-tuned copy is as big as the original, training needs optimizer states for every weight, and a company serving many customers would need to store and load a separate giant model for each of them. Parameter-efficient fine-tuning (PEFT) tries to solve this by keeping the pre-trained weights frozen and training only a very small number of extra or selected parameters. It matters because it lets people with a single GPU adapt large models, and lets one base model serve many tasks.
+
+Several families of PEFT methods have been proposed. Adapters insert small trainable layers inside each Transformer block \cite{houlsby2019adapter}. Prefix-tuning, prompt tuning and P-Tuning v2 learn continuous vectors that are added to the input or to every layer \cite{li2021prefix,lester2021prompt,liu2022ptuningv2}. BitFit trains only the bias terms \cite{zaken2022bitfit}, and (IA)$^3$ learns vectors that rescale internal activations \cite{liu2022tfew}. Low-Rank Adaptation (LoRA) learns a low-rank update to selected weight matrices \cite{hu2022lora}, and has led to many variants that adapt the rank, the parametrization or the precision \cite{zhang2023adalora,liu2024dora,kopiczko2024vera,dettmers2023qlora}. Each paper reports its own results on its own models and tasks, which makes it hard to see the trade-offs between the families.
+
+In this report we do two things. First, we group these methods into three choices: where and how the trainable parameters enter the model (added modules, selected existing weights, or low-rank updates), how the trainable budget is sized and shared (fixed rank, adaptive rank, shared matrices), and how memory is saved during training and serving (quantization and multi-adapter serving). Second, because each original paper uses its own model, tasks and tuning, we run eight methods ourselves in \emph{one} controlled setup, so that the trade-offs between accuracy, number of trainable parameters, memory and training time can be seen side by side. Our setup is deliberately small so that it can be repeated on a single laptop GPU.
+
+Our experiments use RoBERTa-base \cite{liu2019roberta} on two GLUE tasks (MRPC and RTE) and compare full fine-tuning, a linear probe, BitFit, Houlsby-style adapters, LoRA, (IA)$^3$, prompt tuning and prefix-tuning, plus a small comparison of two LoRA ranks. As a short excerpt of our results, Houlsby-style adapters give the best two-task average (79.0) with 2.37\% of the parameters, against 76.7 for full fine-tuning, and LoRA gives 73.4 with 0.71\% (Section~\ref{sec:results}). For context, the original papers report, for example, that on GPT-3 175B LoRA with 4.7M trainable parameters reaches 91.7\% on MNLI-m against 89.5\% for full fine-tuning \cite{hu2022lora}, and that QLoRA makes it possible to fine-tune a 65B model on a single 48GB GPU \cite{dettmers2023qlora}.
+
+\section{Related Works}
+
+\paragraph{Why PEFT can work.} Aghajanyan et al.\ \cite{aghajanyan2021intrinsic} showed that a pre-trained model can be fine-tuned in a very small random subspace: optimizing just 200 parameters recovers 90\% of full fine-tuning performance for RoBERTa \cite{liu2019roberta} on MRPC, and larger models tend to have a lower intrinsic dimension. This gives a reason to expect that small updates are enough. It builds on the pre-train-then-fine-tune paradigm of BERT \cite{devlin2019bert} and on the very large models of GPT-3 \cite{brown2020gpt3} and T5 \cite{raffel2020t5}. \emph{Relation to this report:} it explains why the methods below can work at all, and we do not repeat its experiments.
+
+\paragraph{Adapter-based methods.} Houlsby et al.\ \cite{houlsby2019adapter} add small bottleneck modules to a frozen BERT and come within 0.4\% of full fine-tuning on GLUE while adding 3.6\% parameters per task. AdapterFusion \cite{pfeiffer2021adapterfusion} combines adapters trained on different tasks, AdapterDrop \cite{ruckle2021adapterdrop} removes adapters from some layers to speed up inference, and Compacter \cite{mahabadi2021compacter} makes adapter layers cheaper with low-rank hypercomplex matrices. Adapters add extra layers, so inference gets a little slower; this is one of the points we compare against LoRA.
+
+\paragraph{Prompt-based methods.} Prefix-tuning \cite{li2021prefix} learns only 0.1\% of the parameters for GPT-2 and BART, gives comparable results to fine-tuning in the full-data setting and better results in the low-data setting. Prompt tuning \cite{lester2021prompt} learns ``soft prompts'' on a frozen T5 and shows that the gap to full model tuning closes as models get larger. P-Tuning v2 \cite{liu2022ptuningv2} adds prompts at every layer and matches fine-tuning with 0.1\%--3\% tuned parameters, including on sequence-labelling tasks where earlier prompt tuning struggled. These methods take up part of the input length and are said to be sensitive to scale, which we look at in the analysis.
+
+\paragraph{Selective and activation-scaling methods.} BitFit \cite{zaken2022bitfit} trains only bias terms and is competitive with full fine-tuning when training data is small or medium. (IA)$^3$ and the T-Few recipe \cite{liu2022tfew} learn vectors that rescale activations, and report better accuracy at much lower computational cost than few-shot in-context learning, reaching a new best on the RAFT benchmark.
+
+\paragraph{Low-rank adaptation and its variants.} LoRA \cite{hu2022lora} freezes the weights and learns a low-rank update that can be merged into the weights after training. AdaLoRA \cite{zhang2023adalora} gives more of the budget to important weight matrices using an SVD-style parametrization, DoRA \cite{liu2024dora} splits each weight into a magnitude and a direction and applies LoRA to the direction, VeRA \cite{kopiczko2024vera} shares one pair of random low-rank matrices across layers and trains only small scaling vectors, and LoRA+ \cite{hayou2024loraplus} changes how the two low-rank matrices are trained. These variants are the second axis in our grouping (how the budget is sized and shared).
+
+\paragraph{Memory, quantization and serving.} LLM.int8() \cite{dettmers2022llmint8} showed that large Transformers can be run in 8-bit precision. QLoRA \cite{dettmers2023qlora} backpropagates through a frozen 4-bit model into LoRA weights, LoftQ \cite{li2024loftq} chooses LoRA initialization that suits quantization, and QA-LoRA \cite{xu2024qalora} makes the adapter quantization-aware. S-LoRA \cite{sheng2024slora} serves thousands of adapters at once on shared hardware. These form our third axis.
+
+\paragraph{Unified views, surveys and trade-offs.} He et al.\ \cite{he2022unified} describe adapters, prefix-tuning and LoRA as modifications to hidden states and show that design elements can be moved between methods to build new ones. Ding et al.\ \cite{ding2023delta} and Lialin et al.\ \cite{lialin2023scaling} survey the area. Biderman et al.\ \cite{biderman2024lora} find that LoRA substantially underperforms full fine-tuning on programming and mathematics but forgets less of what the base model knew, and LIMA \cite{zhou2023lima} reminds us that small, high-quality data can matter as much as the tuning method. \emph{Difference from the surveys:} they catalogue methods, whereas we add a controlled comparison of eight methods on one model and two tasks and set our measurements against the numbers that the original papers report.
+
+\section{Methodologies}
+
+\subsection{A common view of PEFT}
+Let $W_0\in\mathbb{R}^{d\times k}$ be a frozen pre-trained weight. Every method below changes the model through a small set of trainable parameters $\theta$ with $|\theta|\ll$ the number of weights; Figure~\ref{fig:taxonomy} groups them along the three choices described in the Introduction.
+
+\begin{figure*}[t]
+\centering
+\resizebox{0.97\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=8mm,
+  box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, minimum height=7mm, inner sep=3pt, fill=blue!6},
+  grp/.style={draw, dashed, rounded corners=3pt, inner sep=4pt},
+  lab/.style={font=\scriptsize\bfseries},
+  arr/.style={-{Stealth[length=2mm]}, thick}]
+  \node[box, fill=gray!15] (m) {Frozen\\pre-trained\\model $W_0$};
+  \node[box, right=12mm of m, yshift=8mm] (a1) {Added modules\\{\scriptsize Adapters, Prefix/Prompt tuning, P-Tuning v2}};
+  \node[box, right=12mm of m] (a2) {Selected weights / scalers\\{\scriptsize BitFit, (IA)$^3$}};
+  \node[box, right=12mm of m, yshift=-8mm] (a3) {Low-rank updates\\{\scriptsize LoRA}};
+  \node[box, right=22mm of a2, yshift=8mm] (b1) {Fixed rank\\{\scriptsize LoRA}};
+  \node[box, right=22mm of a2] (b2) {Adaptive rank / allocation\\{\scriptsize AdaLoRA, DoRA}};
+  \node[box, right=22mm of a2, yshift=-8mm] (b3) {Shared matrices\\{\scriptsize VeRA}};
+  \node[box, right=22mm of b2, yshift=8mm] (c1) {Quantized base model\\{\scriptsize QLoRA, LoftQ, QA-LoRA}};
+  \node[box, right=22mm of b2] (c2) {Merge into weights\\{\scriptsize no extra inference cost}};
+  \node[box, right=22mm of b2, yshift=-8mm] (c3) {Multi-adapter serving\\{\scriptsize S-LoRA}};
+  \node[grp, fit=(a1)(a2)(a3), label={[lab]above:Axis 1: how parameters enter}] {};
+  \node[grp, fit=(b1)(b2)(b3), label={[lab]above:Axis 2: budget sizing}] {};
+  \node[grp, fit=(c1)(c2)(c3), label={[lab]above:Axis 3: memory and serving}] {};
+  \draw[arr] (m) -- (a2.west);
+  \draw[arr] (a2.east) -- (b2.west);
+  \draw[arr] (b2.east) -- (c2.west);
+\end{tikzpicture}}
+\caption{Taxonomy used in this report: each PEFT method is a choice along three axes (how trainable parameters enter the model, how the trainable budget is sized and shared, how memory and serving are handled).}
+\label{fig:taxonomy}
+\Description{Block diagram with three groups of PEFT options leading from a frozen model to deployment.}
+\end{figure*}
+
+\subsection{Added modules}
+\textbf{Adapters.} A small bottleneck block is inserted after sublayers: $h \leftarrow h + f(hW_{\text{down}})W_{\text{up}}$, with $W_{\text{down}}\in\mathbb{R}^{d\times m}$, $W_{\text{up}}\in\mathbb{R}^{m\times d}$ and $m\ll d$; only these matrices (and layer norms) are trained \cite{houlsby2019adapter}.
+
+\textbf{Prefix and prompt tuning.} Prompt tuning prepends a trainable matrix $P\in\mathbb{R}^{l\times e}$ of $l$ soft-prompt vectors to the input embeddings of a frozen model \cite{lester2021prompt}. Prefix-tuning instead prepends trainable key and value vectors at every layer \cite{li2021prefix}, and P-Tuning v2 uses deep prompts at every layer in a similar way \cite{liu2022ptuningv2}.
+
+\subsection{Selected weights and scalers}
+\textbf{BitFit.} Only the bias terms of the model are updated and everything else is frozen \cite{zaken2022bitfit}. \textbf{(IA)$^3$.} Learned vectors $\ell$ rescale activations element-wise, for example $\ell\odot(Wx)$, so only the vectors are trained \cite{liu2022tfew}.
+
+\subsection{Low-rank adaptation and variants}
+\textbf{LoRA.} The frozen weight is changed by a low-rank update,
+\begin{equation}
+h = W_0x + \Delta W x = W_0x + \tfrac{\alpha}{r}\,BAx,\quad B\in\mathbb{R}^{d\times r},\ A\in\mathbb{R}^{r\times k},\ r\ll\min(d,k),
+\end{equation}
+so a $d\times k$ matrix needs only $r(d+k)$ trainable values, and $BA$ can be added into $W_0$ after training, which means no extra inference latency \cite{hu2022lora}. \textbf{AdaLoRA} writes the update in an SVD-like form and prunes singular values of unimportant matrices to move budget where it is needed \cite{zhang2023adalora}. \textbf{DoRA} decomposes the weight into magnitude and direction and uses LoRA for the direction \cite{liu2024dora}. \textbf{VeRA} shares one pair of low-rank matrices across all layers and learns small scaling vectors \cite{kopiczko2024vera}.
+
+\subsection{Quantization and serving}
+\textbf{QLoRA.} The base model is stored in 4-bit precision and kept frozen, and gradients flow through it into LoRA weights that stay in higher precision \cite{dettmers2023qlora}; LoftQ and QA-LoRA improve how the quantized weights and the adapters fit together \cite{li2024loftq,xu2024qalora}. \textbf{S-LoRA.} Many LoRA adapters share one base model in memory and are batched together at serving time \cite{sheng2024slora}.
+
+\section{Experiments}\label{sec:exp}
+
+\textbf{Dataset.} Two tasks from GLUE: MRPC (paraphrase detection, score is the mean of accuracy and F1) and RTE (textual entailment, accuracy). To keep the cost low, we train on a random subset of 2,000 examples of each training set (the full sets contain 3,668 and 2,490 examples). All results are on the official validation sets (408 examples for MRPC and 277 for RTE).
+
+\textbf{Models.} RoBERTa-base (125M parameters) \cite{liu2019roberta} for every method, with a classification head that is trained in all methods. Eight settings are compared: (1) full fine-tuning; (2) linear probe, which trains only the head; (3) BitFit \cite{zaken2022bitfit}; (4) Houlsby-style adapters \cite{houlsby2019adapter} with bottleneck size 64, inserted after the attention output and the feed-forward output of every layer, with layer norms trained; (5) LoRA \cite{hu2022lora} with $r=8$, $\alpha=16$ on the query and value matrices; (6) (IA)$^3$ \cite{liu2022tfew} on keys, values and the feed-forward output; (7) prompt tuning \cite{lester2021prompt} with 20 virtual tokens; (8) prefix-tuning \cite{li2021prefix} with 20 virtual tokens. We also run LoRA with $r=1$ and $r=8$ (with $\alpha=2r$) on RTE.
+
+\textbf{Evaluation metrics.} Task score (accuracy, or mean of accuracy and F1 for MRPC, $\times$100), the average over the two tasks, the number of trainable parameters (including the head) and their share of all parameters, peak GPU memory during training (\texttt{torch.cuda.max\_memory\_allocated}, which includes the model weights), and training time per run.
+
+\textbf{Hyperparameters.} All runs use batch size 32, maximum length 128, AdamW with weight decay 0.01, a linear schedule with 6\% warm-up, gradient clipping at 1.0, fp16 mixed precision and 3 epochs. Learning rates are fixed per method and not tuned: $2\times10^{-5}$ (full), $10^{-3}$ (linear probe, BitFit, adapters), $4\times10^{-4}$ (LoRA), $3\times10^{-3}$ ((IA)$^3$), $3\times10^{-2}$ (prompt tuning) and $10^{-2}$ (prefix-tuning). We report the best epoch on the validation set, from a single run with seed 0; this is slightly optimistic and is applied to every method alike.
+
+\textbf{System configuration.} A laptop with an NVIDIA GeForce RTX 5060 Laptop GPU, Python 3.11, PyTorch 2.11.0 (CUDA 12.8), Hugging Face Transformers 4.46.3 and PEFT 0.22.0. Adapters and BitFit are implemented by us; LoRA, (IA)$^3$, prompt tuning and prefix-tuning use the PEFT library. Code: \TBD\ (GitHub link).
+
+\section{Result Analysis}\label{sec:results}
+
+Table~\ref{tab:own} gives our results in one controlled but small setup (two tasks, short training, one run per method). Table~\ref{tab:claims} lists the headline results reported by the original papers and Table~\ref{tab:glue} the GLUE averages that \cite{hu2022lora} report for RoBERTa; these use other tasks, tuning and seeds, so we compare them with our results only in pattern, not number by number.
+
+\begin{table*}[t]
+\caption{Our results with RoBERTa-base on two GLUE validation sets (best epoch of 3, single run, 2,000 training examples per task). Params = trainable parameters including the 0.59M-parameter classification head; Mem = peak GPU memory in training; Time = mean training time per run in minutes.}
+\label{tab:own}
+\small
+\begin{tabular}{lcccccccc}
+\toprule
+Method & Params & \% & MRPC & RTE & Avg & Mem (GB) & Time (min) \\
+\midrule
+Full fine-tuning & 124.65M & 100.00 & 87.4 & 66.1 & 76.7 & 3.8 & 0.9 \\
+Linear probe (head only) & 0.59M & 0.48 & 76.3 & 58.1 & 67.2 & 0.8 & 0.3 \\
+BitFit & 0.69M & 0.56 & 87.9 & 63.5 & 75.7 & 1.7 & 0.7 \\
+Adapter (Houlsby-style) & 3.01M & 2.37 & 88.7 & 69.3 & \textbf{79.0} & 1.9 & 0.8 \\
+LoRA & 0.89M & 0.71 & 84.7 & 62.1 & 73.4 & 1.9 & 0.8 \\
+(IA)$^3$ & 0.65M & 0.52 & 83.4 & 62.8 & 73.1 & 2.5 & 0.7 \\
+Prompt tuning & 0.61M & 0.49 & 76.3 & 54.1 & 65.2 & 1.9 & 0.6 \\
+Prefix-tuning & 0.96M & 0.76 & 77.8 & 53.8 & 65.8 & 1.8 & 0.6 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Headline results reported by the original papers (values as stated by the sources).}
+\label{tab:claims}
+\small
+\begin{tabular}{p{2.6cm}p{2.6cm}p{2.7cm}p{6.2cm}c}
+\toprule
+Method & Family & Model(s) & Reported result & Source \\
+\midrule
+Adapters & Added modules & BERT & GLUE within 0.4\% of full fine-tuning with 3.6\% added parameters per task & \cite{houlsby2019adapter} \\
+Prefix-tuning & Added modules & GPT-2, BART & 0.1\% of parameters; comparable to fine-tuning with full data, better with little data & \cite{li2021prefix} \\
+Prompt tuning & Added modules & T5 & Beats GPT-3 few-shot; matches model tuning as models get large & \cite{lester2021prompt} \\
+P-Tuning v2 & Added modules & various scales & 0.1\%--3\% tuned parameters; matches fine-tuning & \cite{liu2022ptuningv2} \\
+BitFit & Selected weights & BERT & Bias-only; competitive with full fine-tuning on small/medium data & \cite{zaken2022bitfit} \\
+(IA)$^3$ / T-Few & Activation scaling & T0 & New best on RAFT, 6 points above prior best, cheaper than in-context learning & \cite{liu2022tfew} \\
+Random subspace & Analysis & RoBERTa & 200 parameters give 90\% of full fine-tuning on MRPC & \cite{aghajanyan2021intrinsic} \\
+LoRA & Low-rank & GPT-3 175B & About 10,000$\times$ fewer trainable parameters, about 3$\times$ less GPU memory; 91.7 vs.\ 89.5 on MNLI-m (4.7M vs.\ 175,255.8M parameters) & \cite{hu2022lora} \\
+QLoRA & Low-rank + 4-bit & LLaMA family & 65B model on a single 48GB GPU; Guanaco reaches 99.3\% of ChatGPT on the Vicuna benchmark & \cite{dettmers2023qlora} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\caption{GLUE average on RoBERTa-base as reported in \cite{hu2022lora} (different tasks and tuning from ours).}
+\label{tab:glue}
+\small
+\begin{tabular}{lcc}
+\toprule
+Method & Params & GLUE avg \\
+\midrule
+Full fine-tuning & 125.0M & 86.4 \\
+Adapter & 0.3M & 84.4 \\
+Adapter & 0.9M & 85.4 \\
+LoRA & 0.3M & 87.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{LoRA with two ranks on RTE (accuracy, best of 3 epochs, $\alpha=2r$).}
+\label{tab:rank}
+\small
+\begin{tabular}{lcc}
+\toprule
+Rank $r$ & Params & Acc.\ \\
+\midrule
+1 & 0.63M & 56.0 \\
+8 & 0.89M & 62.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\IfFileExists{peft_params_vs_score.pdf}{\includegraphics[width=0.9\columnwidth]{peft_params_vs_score.pdf}}{\fbox{\parbox{0.8\columnwidth}{\centering\small Figure placeholder: peft\_params\_vs\_score.pdf}}}
+\caption{Average score on MRPC and RTE against the number of trainable parameters (log scale) for each method.}
+\label{fig:scatter}
+\Description{Scatter plot of average GLUE score versus trainable parameters for each method.}
+\end{figure}
+
+\textbf{Compared with full fine-tuning.} Houlsby-style adapters have the best average (79.0), 2.3 points above full fine-tuning (76.7), with 2.37\% of the parameters; they are ahead on both tasks (RTE 69.3 against 66.1, MRPC 88.7 against 87.4). BitFit is 1.0 point below full fine-tuning on average (75.7) while training only 0.56\% of the parameters, and is slightly above it on MRPC (87.9 against 87.4) but 2.6 points below on RTE (63.5 against 66.1). LoRA (73.4) and (IA)$^3$ (73.1) are 3.3 and 3.6 points below full fine-tuning, and prompt tuning (65.2) and prefix-tuning (65.8) are 11.5 and 10.9 points below. The published papers report that LoRA matched or exceeded full fine-tuning on RoBERTa-base \cite{hu2022lora}; our LoRA result does not reproduce that, which we discuss below.
+
+\textbf{Accuracy against parameters.} The classification head alone has 0.59M parameters, so the ``0.5\%'' of the smallest methods is mostly head. Beyond the head, the linear probe (67.2) is improved by 8.5 points by BitFit, which adds only 0.10M parameters (bias terms), and by 5.9 points by (IA)$^3$, which adds only 55K scaling parameters (Figure~\ref{fig:scatter}). Adapters add 2.42M parameters and give the best score, so more added capacity helped here. Prompt tuning adds 15K parameters (20 virtual tokens of dimension 768) and does not beat the linear probe (65.2 against 67.2). This agrees with the idea that small updates inside the network go a long way \cite{aghajanyan2021intrinsic}, but also shows that tiny budgets are not enough when placed only at the input.
+
+\textbf{LoRA, adapters and BitFit.} At the budgets we used, the order is adapters (79.0), BitFit (75.7), LoRA (73.4). The published GLUE averages put LoRA above adapters at the same budget (87.2 against 84.4, Table~\ref{tab:glue}), so our order is the opposite of the published one. The comparison is not at matched budgets (adapters add 2.42M parameters, LoRA 0.29M), training is short (3 epochs on at most 2,000 examples) and learning rates were not tuned, so we cannot say whether LoRA's gap would close with longer training or tuning; we have not tested this. Note that adapters add layers that remain at inference, whereas the LoRA update can be merged into the weights \cite{hu2022lora}.
+
+\textbf{Prompt tuning and prefix-tuning at base scale.} Both prompt-based methods end up close to the linear probe (MRPC 76.3 and 77.8 against 76.3; RTE 54.1 and 53.8 against 58.1). This is in line with the report that prompt tuning trails full model tuning for smaller models and only closes the gap with scale \cite{lester2021prompt}. Prefix-tuning, which uses deep prompts \cite{li2021prefix,liu2022ptuningv2}, is slightly better than prompt tuning on MRPC (77.8 against 76.3) and slightly worse on RTE, which is within the noise of a single run.
+
+\textbf{LoRA rank.} On RTE, LoRA with $r=8$ scores 62.1 and with $r=1$ it scores 56.0 (Table~\ref{tab:rank}), a gap of 6.1 points. With only two ranks, one run and 277 validation examples (6 points is about 17 examples), this is a hint that a very small rank may limit the model, not a trend.
+
+\textbf{Memory and time.} Full fine-tuning needs 3.8 GB of peak memory. The linear probe needs only 0.8 GB because no gradients flow through the network. BitFit, adapters, LoRA, prefix-tuning and prompt tuning need 1.7--1.9 GB (a saving of about 50--55\%), and (IA)$^3$ needs 2.5 GB (34\% less), perhaps because the rescaling inside the feed-forward layer keeps extra activations for back-propagation; we did not verify this. Training time per run is between 0.6 and 0.8 minutes for the PEFT methods against 0.9 for full fine-tuning, but times are rounded to 0.1 minute and runs are short, so the time saving is small and approximate. PEFT still back-propagates through the whole network, so most of the saving comes from not storing gradients and optimizer states for frozen weights; much larger savings come from quantization \cite{dettmers2023qlora}.
+
+\textbf{Caveats.} (i) We train on at most 2,000 examples for only 3 epochs, which may under-train methods that need longer schedules, such as prompt-based and low-rank methods. (ii) Only one run per method was made, and RTE and MRPC have a few hundred validation examples, so differences of a few points may be noise. (iii) Learning rates are fixed per method and not tuned. (iv) Best-epoch selection on the validation set is optimistic. (v) Two tasks and one 125M-parameter base model cannot show how results scale to billions of parameters, where the published results are strongest \cite{lester2021prompt,dettmers2023qlora}. (vi) Biderman et al.\ \cite{biderman2024lora} find that LoRA falls clearly short of full fine-tuning on programming and mathematics, tasks we do not cover.
+
+\section{Conclusion and Future Works}
+
+We grouped parameter-efficient fine-tuning methods into three choices (how parameters enter the model, how the budget is sized, and how memory is handled) and compared eight of them on RoBERTa-base with two GLUE tasks. In our small setup, Houlsby-style adapters gave the best average score (79.0, against 76.7 for full fine-tuning) with 2.4\% of the parameters, BitFit came within one point with 0.6\%, LoRA and (IA)$^3$ were about 3 points behind full fine-tuning, and prompt and prefix tuning stayed near the linear probe; PEFT methods cut peak training memory by roughly 35--55\%. The published literature reports that LoRA with 4.7M trainable parameters can beat full fine-tuning on GPT-3 175B on MNLI-m and SAMSum \cite{hu2022lora} and that QLoRA fits a 65B model on one 48GB GPU \cite{dettmers2023qlora}. Our study has clear limits: one small base model, two tasks, short training on at most 2,000 examples, fixed learning rates and a single run per method. In future work we would like to train on the full datasets for longer, add more tasks such as SST-2 and CoLA, tune each method, use several seeds, run a full LoRA rank sweep, test a decoder-only model with QLoRA, and study harder skills such as code and mathematics \cite{biderman2024lora}.
+
+\section{Use of AI}
+
+AI tools were used in this work as follows. \textbf{Claude (Anthropic)} was used to suggest candidate project topics, to propose the structure of the report and the experimental design, to produce a first draft of the text in all sections, to write the first version of the experiment code (the experiment notebook), and to format the BibTeX entries. The published numbers in Tables~\ref{tab:claims} and~\ref{tab:glue} were looked up in the original papers during drafting and should be re-checked by the authors against those papers. The experiments were run by the authors and the results in Section~\ref{sec:results} come from those runs. The authors reviewed and edited all AI-assisted text and code and take responsibility for the report.
+
+\section{Acknowledgment}
+
+\TBD{} (write ``None'' if no one outside the group helped).
+
+\section{Author Specific Contribution}
+
+\begin{itemize}
+    \item Author 1 (Deepanshu Malakar): \TBD
+    \item Author 2 (Shaik Irfan): \TBD
+\end{itemize}
+
+
+%%
+%% The next two lines define the bibliography style to be used, and
+%% the bibliography file.
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+
+%%
+%% If your work has an appendix, this is the place to put it.
+\appendix
+
+
+
+\end{document}
+\endinput
+%%
+%% End of file `sigconf.tex'.
